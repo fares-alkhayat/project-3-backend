@@ -30,7 +30,7 @@ async function createDish(req, res) {
             dishName: req.body.dishName,
             pictureUrl: req.body.pictureUrl,
             price: req.body.price,
-            restaurant: req.params.restaurantID,
+            restaurant: req.params.restaurantID
         })
         console.log(req.user._id)
         res.status(200).json(createdDish)
