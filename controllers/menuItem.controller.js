@@ -1,4 +1,5 @@
 const MenuItems = require('../models/MenuItems')
+const Restaurant = require('../models/Restaurant')
 
 async function createDish(req, res) {
     try {
@@ -22,6 +23,11 @@ async function editDish(req, res) {
         const foundDish = await MenuItems.findById(req.params.dishID)
         if (!foundDish.user.equals(req.user._id)) {
             return res.status(403).json({ message: "You are not able to change this dish." })
+        const restaurant = await Restaurant.findById(foundDish.restaurant)
+        console.log(foundDish.restaurant)
+        console.log(req.user._id)
+        if (!restaurant.owner.equals(req.user._id)){
+            return res.status(403).json({message: "You are not able to change this dish."})
         }
         const regex = /^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/;
         if (!regex.test(pictureUrl)) return res.status(400).json({ message: "Please enter a valid URL", });
