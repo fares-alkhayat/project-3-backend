@@ -11,7 +11,7 @@ const CartSchema = new mongoose.Schema(
     menuItem: [
       {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "menuItem",
+        ref: "MenuItem",
         required: true,
       },
     ],
