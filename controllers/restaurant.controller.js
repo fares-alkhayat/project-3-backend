@@ -4,8 +4,8 @@ const Review = require('../models/Review')
 
 async function createRestaurant(req, res) {
     try {
-        const { restaurantName, pictureUrl, location } = req.body
-        if (!restaurantName || !pictureUrl || !location) return res.status(400).json({ message: "Username , location and pictire URL are required.", });
+        const { restaurantName, pictureUrl, location, category } = req.body
+        if (!restaurantName || !pictureUrl || !location || !category) return res.status(400).json({ message: "Username , location and pictire URL are required.", });
         if (restaurantName.length < 4 || restaurantName.length > 25) return res.status(400).json({ message: "The restaurant name must be between 5 and 25 characters", });
         const regex = /^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/;
         if (!regex.test(pictureUrl)) return res.status(400).json({ message: "Please enter a valid URL", });
@@ -13,6 +13,7 @@ async function createRestaurant(req, res) {
             restaurantName,
             pictureUrl,
             location,
+            category,
             owner: req.user._id
         });
         res.status(201).json(newRestaurant)
@@ -37,8 +38,9 @@ async function getOneRestaurant(req, res) {
         if (!oneRestaurant || oneRestaurant.isApproved === false) {
             return res.status(404).json({ message: "restaurant not found" })
         }
-        const reviews = await Review.find({ restaurant: req.params.restaurantId }).populate("user")
-        res.status(200).json({ restaurant: oneRestaurant, review: reviews })
+        const reviews = await Review.find({ restaurant: req.params.restaurantID }).populate("user")
+        console.log(reviews)
+        res.status(200).json({ restaurant: oneRestaurant, reviews: reviews })
     } catch (err) {
         console.log(err)
     }
@@ -54,13 +56,14 @@ async function editResturant(req, res) {
         if (!foundRestaurant.owner.equals(req.user._id)) {
             return res.status(403).json({ message: "Restaurant is not yours" })
         }
-        const { restaurantName, pictureUrl, location } = req.body
+        const { restaurantName, pictureUrl, location, category } = req.body
         const regex = /^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/;
         if (!regex.test(pictureUrl)) return res.status(400).json({ message: "Please enter a valid URL", });
         const editedRestaurant = await Restaurant.findByIdAndUpdate(req.params.restaurantID, {
             restaurantName,
             pictureUrl,
-            location
+            location,
+            category
         },
             { returnDocument: "after", runValidators: true })
         res.status(200).json(editedRestaurant)
