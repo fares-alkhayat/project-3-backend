@@ -22,7 +22,6 @@ app.use(
 app.use(express.json())
 app.use(morgan('dev'))
 
-
 createAdmin()
 // Routes
 app.use('/auth', authRoutes)

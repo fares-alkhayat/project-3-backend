@@ -7,7 +7,6 @@ const mongoose = require("mongoose");
 
 async function createadmin() {
     await connectToDB()
-    console.log('Admin Seeded')
     const adminInDatabase = await User.findOne({ username: process.env.ADMIN_USERNAME })
 
     if (adminInDatabase) {
@@ -20,6 +19,8 @@ async function createadmin() {
             role: 'admin'
         })
     }
+    console.log('Admin Seeded')
+
     await mongoose.disconnect()
 }
 
