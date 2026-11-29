@@ -5,7 +5,7 @@ const MenuItem = require('../models/MenuItems')
 async function createRestaurant(req, res) {
     try {
         const { restaurantName, pictureUrl, location, category } = req.body
-        if (!restaurantName || !pictureUrl || !location ) return res.status(400).json({ message: "Username , location and pictire URL are required.", });
+        if (!restaurantName || !pictureUrl || !location) return res.status(400).json({ message: "Username , location and pictire URL are required.", });
         if (restaurantName.length < 4 || restaurantName.length > 25) return res.status(400).json({ message: "The restaurant name must be between 5 and 25 characters", });
         const regex = /^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/;
         if (!regex.test(pictureUrl)) return res.status(400).json({ message: "Please enter a valid URL", });
