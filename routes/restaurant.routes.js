@@ -13,9 +13,9 @@ router.get('/:restaurantID/review/:reviewID', reviewController.getOneReview)
 
 router.post('/:restaurantID/review', verifyToken, reviewController.createReview)
 
-router.put('/:restaurantID/review/:reviewID', verifyToken, reviewController.editReview)
+// router.put('/:restaurantID/review/:reviewID', verifyToken, reviewController.editReview)
 
-router.delete('/:restaurantID/review/:reviewID', verifyToken, reviewController.deleteReview)
+// router.delete('/:restaurantID/review/:reviewID', verifyToken, reviewController.deleteReview)
 
 // restaurant routes
 router.post('/', verifyToken, restaurantController.createRestaurant)
