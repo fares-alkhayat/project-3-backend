@@ -18,9 +18,10 @@ async function createCart(req, res) {
 async function editCart(req, res) {
     try {
         const oneMenuItem = await MenuItem.findById(req.body.menuItem)
+        console.log(oneMenuItem)
         const foundCart = await Cart.findOne({ user: req.user._id })
         const updatedCart = await Cart.updateOne({ user: req.user._id }, {
-            menuItem: foundCart.menuItem.push(oneMenuItem._id),
+            menuItem: oneMenuItem._id,
             total: foundCart.total + oneMenuItem.price
         },
             { returnDocument: "after", runValidators: true })
