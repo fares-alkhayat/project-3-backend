@@ -21,9 +21,9 @@ const menuItemsSchema = new mongoose.Schema(
             min: 0.1,
             max: 50,
         },
-        restaurant: {
+        resturant: {
             type: mongoose.Schema.Types.ObjectId,
-            ref: 'Restaurant'
+            ref: 'Resturant'
         }
     },
     { timestamps: true },

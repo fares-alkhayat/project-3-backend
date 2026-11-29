@@ -1,11 +1,13 @@
 const Cart = require('../models/Cart')
+const MenuItem = require('../models/MenuItems')
 
 async function createCart(req, res) {
     try {
+        const oneMenuItem = await MenuItem.findById(req.body.menuItem)
         const newCart = await Cart.create({
             user: req.user._id,
-            menuItem: req.body.menuItem._id,
-            total: req.body.menuItem.price
+            menuItem: oneMenuItem._id,
+            total: oneMenuItem.price
         })
         res.status(201).json(newCart)
     } catch (err) {
@@ -15,11 +17,11 @@ async function createCart(req, res) {
 
 async function editCart(req, res) {
     try {
+        const oneMenuItem = await MenuItem.findById(req.body.menuItem)
         const foundCart = await Cart.findOne({ user: req.user._id })
         const updatedCart = await Cart.updateOne({ user: req.user._id }, {
-            menuItem: req.body.menuItem._id,
-            total: foundCart.total + req.body.menuItem.price
-
+            menuItem: foundCart.menuItem.push(oneMenuItem._id),
+            total: foundCart.total + oneMenuItem.price
         },
             { returnDocument: "after", runValidators: true })
         res.status(201).json(updatedCart)
