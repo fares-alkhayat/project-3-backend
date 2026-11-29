@@ -11,6 +11,7 @@ const connectToDB = require('./config/db.js')
 const authRoutes = require('./routes/auth.routes')
 const restaurantRoutes = require('./routes/restaurant.routes.js')
 const menuRoutes = require('./routes/menuItems.routes.js')
+const cartRoutes = require('./routes/cart.routes.js')
 
 // Middleware
 app.use(
@@ -27,6 +28,7 @@ app.use(morgan('dev'))
 app.use('/auth', authRoutes)
 app.use('/restaurants', restaurantRoutes)
 app.use('/menus', menuRoutes)
+app.use('/carts', cartRoutes)
 
 
 

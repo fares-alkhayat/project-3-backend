@@ -27,10 +27,6 @@ const restaurantSchema = new mongoose.Schema(
             ref: 'User',
             unique: true
         },
-        category: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: "Category"
-        },
         isApproved: {
             type: Boolean,
             default: false

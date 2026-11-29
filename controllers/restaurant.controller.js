@@ -1,6 +1,6 @@
 const Restaurant = require('../models/Restaurant')
 const Review = require('../models/Review')
-
+const MenuItem = require('../models/MenuItems')
 
 async function createRestaurant(req, res) {
     try {
@@ -39,8 +39,8 @@ async function getOneRestaurant(req, res) {
             return res.status(404).json({ message: "restaurant not found" })
         }
         const reviews = await Review.find({ restaurant: req.params.restaurantID }).populate("user")
-        console.log(reviews)
-        res.status(200).json({ restaurant: oneRestaurant, reviews: reviews })
+        const menu = await MenuItem.find({ restaurant: req.params.restaurantID })
+        res.status(200).json({ restaurant: oneRestaurant, reviews: reviews, menu: menu })
     } catch (err) {
         console.log(err)
     }
