@@ -35,7 +35,7 @@ async function getAllRestaurants(req, res) {
 
 async function getOneRestaurant(req, res) {
     try {
-        const oneRestaurant = await Restaurant.findById(req.params.restaurantID)
+        const oneRestaurant = await Restaurant.findById(req.params.restaurantID).populate("owner")
         if (!oneRestaurant || oneRestaurant.isApproved === false) {
             return res.status(404).json({ message: "restaurant not found" })
         }
