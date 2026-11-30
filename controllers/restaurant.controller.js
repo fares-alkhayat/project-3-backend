@@ -7,7 +7,8 @@ async function createRestaurant(req, res) {
         const { restaurantName, pictureUrl, location, category } = req.body
         if (!restaurantName || !pictureUrl || !location) return res.status(400).json({ message: "Username , location and pictire URL are required.", });
         if (restaurantName.length < 4 || restaurantName.length > 25) return res.status(400).json({ message: "The restaurant name must be between 5 and 25 characters", });
-        const regex = /^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/;
+        const regex = /[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/gi
+
         if (!regex.test(pictureUrl)) return res.status(400).json({ message: "Please enter a valid URL", });
         const newRestaurant = await Restaurant.create({
             restaurantName,
@@ -57,7 +58,7 @@ async function editResturant(req, res) {
             return res.status(403).json({ message: "Restaurant is not yours" })
         }
         const { restaurantName, pictureUrl, location, category } = req.body
-        const regex = /^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/;
+        const regex = /[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/gi
         if (!regex.test(pictureUrl)) return res.status(400).json({ message: "Please enter a valid URL", });
         const editedRestaurant = await Restaurant.findByIdAndUpdate(req.params.restaurantID, {
             restaurantName,
@@ -83,6 +84,7 @@ async function deleteRestaurant(req, res) {
         }
         await Restaurant.findByIdAndDelete(req.params.restaurantID)
         await Review.deleteMany({ restaurant: req.params.restaurantID })
+        await MenuItem.deleteMany({ resturant: req.params.restaurantID })
         res.sendStatus(204)
     } catch (err) {
         console.log(err)
