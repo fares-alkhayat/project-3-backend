@@ -1,28 +1,29 @@
 const mongoose = require("mongoose");
 
 const reviewSchema = new mongoose.Schema(
-  {
-    text: {
-        type: String,
-        required: true
-    },
-    rating: {
-        type: Number,
-        min: 0,
-        max: 10,
-        required: true
-    },
-    restaurant: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "Restaurant",
-        required: true
-    },
-    user: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "User",
-        required: true
-    }},{timestamps:true})
+    {
+        text: {
+            type: String,
+            required: true
+        },
+        rating: {
+            type: Number,
+            min: 0,
+            max: 5,
+            required: true
+        },
+        restaurant: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Restaurant",
+            required: true
+        },
+        user: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            required: true
+        }
+    }, { timestamps: true })
 
-    const Review = mongoose.model("Review", reviewSchema);
-    
-    module.exports = Review;
+const Review = mongoose.model("Review", reviewSchema);
+
+module.exports = Review;
