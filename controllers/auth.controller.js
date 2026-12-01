@@ -126,9 +126,7 @@ async function verifyUser(req, res) {
 async function verifyRestaurant(req, res) {
   try {
     const findRestaurant = await Restaurant.findOne({ owner: req.user._id })
-    if (findRestaurant) {
-      return res.json({ message: "you already have a restaurant" })
-    }
+    res.json(findRestaurant)
   } catch (err) {
     console.log(err)
   }

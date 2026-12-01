@@ -8,8 +8,9 @@ router.post("/sign-up", authController.signUp);
 
 router.post("/sign-in", authController.signIn);
 
+router.get("/me", verifyToken, authController.verifyUser);
+
 router.get("/", verifyToken, authController.verifyRestaurant)
 
-router.get("/me", verifyToken, authController.verifyUser);
 
 module.exports = router;
