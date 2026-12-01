@@ -7,6 +7,8 @@ const restaurantController = require('../controllers/restaurant.controller')
 const { isAdmin, isRestaurant, isUser } = require("../middleware/userRoles");
 
 // review routes
+router.get('/:restaurantID/review/', reviewController.getAllReviews)
+
 router.get('/:restaurantID/review/:reviewID', reviewController.getOneReview)
 
 router.post('/:restaurantID/review', verifyToken, reviewController.createReview)
