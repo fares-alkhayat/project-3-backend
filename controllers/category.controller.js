@@ -14,6 +14,7 @@ async function getCategory(req, res) {
     }
 }
 
+
 async function createCategory(req, res) {
     try {
         if (req.user.role != 'admin') { return res.status(401).json({ message: "You cannot perform this action." }) }
