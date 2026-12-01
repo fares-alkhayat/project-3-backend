@@ -17,9 +17,11 @@ router.put('/:restaurantID', verifyToken, isRestaurant, restaurantController.edi
 
 router.get('/', restaurantController.getAllRestaurants)
 
+router.get('/category', verifyToken, isRestaurant, restaurantController.getCategories)
+
+
 router.get('/:restaurantID', verifyToken, restaurantController.getOneRestaurant)
 
 router.delete('/:restaurantID', verifyToken, isRestaurant, restaurantController.deleteRestaurant)
 
-router.get('/category', verifyToken, isRestaurant, restaurantController.getCategories)
 module.exports = router;
