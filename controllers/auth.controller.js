@@ -62,6 +62,9 @@ async function signIn(req, res) {
     const user = await User.findOne({
       username: username.toLowerCase().trim(),
     });
+    if (user.isDeleted === true) {
+      return res.status(401).json({ message: "this user is deleted" })
+    }
     if (!user) {
       return res.status(401).json({ message: "Invalid credentials." });
     }
