@@ -11,7 +11,7 @@ router.get('/:restaurantID/review/:reviewID', reviewController.getOneReview)
 router.post('/:restaurantID/review', verifyToken, reviewController.createReview)
 
 // restaurant routes
-router.post('/', verifyToken, isRestaurant, restaurantController.createRestaurant)
+router.post('/', verifyToken, restaurantController.createRestaurant)
 
 router.put('/:restaurantID', verifyToken, isRestaurant, restaurantController.editResturant)
 

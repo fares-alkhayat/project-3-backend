@@ -1,7 +1,7 @@
 const bcrypt = require("bcrypt");
 const User = require("../models/User");
 const jwt = require("jsonwebtoken");
-
+const Restaurant = require('../models/Restaurant')
 async function signUp(req, res) {
   try {
     const { username, password, role } = req.body;
@@ -123,8 +123,20 @@ async function verifyUser(req, res) {
   }
 }
 
+async function verifyRestaurant(req, res) {
+  try {
+    const findRestaurant = await Restaurant.findOne({ owner: req.user._id })
+    if (findRestaurant) {
+      return res.json({ message: "you already have a restaurant" })
+    }
+  } catch (err) {
+    console.log(err)
+  }
+}
+
 module.exports = {
   signUp,
   signIn,
   verifyUser,
+  verifyRestaurant
 };
