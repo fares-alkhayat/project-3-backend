@@ -12,7 +12,7 @@ async function getAllDishes(req, res) {
 
 async function getOneDish(req, res) {
     try {
-        const foundDish = await MenuItems.findById()
+        const foundDish = await MenuItems.findById(req.params.menuItemID)
         res.status(200).json(foundDish)
     }
     catch (err) {
@@ -39,7 +39,7 @@ async function createDish(req, res) {
 
 async function editDish(req, res) {
     try {
-        const foundDish = await MenuItems.findById(req.params.dishID)
+        const foundDish = await MenuItems.findById(req.params.menuItemID)
         const findRestaurant = await Restaurant.findOne({ owner: req.user._id })
         if (!foundDish.restaurant.equals(findRestaurant._id)) {
             return res.status(403).json({ message: "You are not able to change this dish." })
@@ -52,7 +52,7 @@ async function editDish(req, res) {
         const regex = /[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/gi
         if (!regex.test(pictureUrl)) return res.status(400).json({ message: "Please enter a valid URL", });
 
-        const updatedDish = await MenuItems.findByIdAndUpdate(req.params.dishID,
+        const updatedDish = await MenuItems.findByIdAndUpdate(req.params.menuItemID,
             {
                 dishName,
                 pictureUrl,
@@ -67,7 +67,7 @@ async function editDish(req, res) {
 
 async function deleteDish(req, res) {
     try {
-        const foundDish = await MenuItems.findById(req.params.dishID)
+        const foundDish = await MenuItems.findById(req.params.menuItemID)
         const findRestaurant = await Restaurant.findOne({ owner: req.user._id })
         if (!foundDish.restaurant.equals(findRestaurant._id)) {
             return res.status(403).json({ message: "You are not able to change this dish." })
@@ -76,7 +76,7 @@ async function deleteDish(req, res) {
             return res.status(403).json({ message: "You are not able to change this dish." })
 
         }
-        await MenuItems.findByIdAndDelete(req.params.dishID)
+        await MenuItems.findByIdAndDelete(req.params.menuItemID)
         console.log(req.user._id)
         res.sendStatus(204)
 
