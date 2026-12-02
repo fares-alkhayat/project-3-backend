@@ -1,7 +1,7 @@
 const bcrypt = require("bcrypt");
 const User = require("../models/User");
 const jwt = require("jsonwebtoken");
-
+const Restaurant = require('../models/Restaurant')
 async function signUp(req, res) {
   try {
     const { username, password, role } = req.body;
@@ -62,6 +62,9 @@ async function signIn(req, res) {
     const user = await User.findOne({
       username: username.toLowerCase().trim(),
     });
+    if (user.isDeleted === true) {
+      return res.status(401).json({ message: "this user is deleted" })
+    }
     if (!user) {
       return res.status(401).json({ message: "Invalid credentials." });
     }
@@ -120,8 +123,18 @@ async function verifyUser(req, res) {
   }
 }
 
+async function verifyRestaurant(req, res) {
+  try {
+    const findRestaurant = await Restaurant.findOne({ owner: req.user._id })
+    res.json(findRestaurant)
+  } catch (err) {
+    console.log(err)
+  }
+}
+
 module.exports = {
   signUp,
   signIn,
   verifyUser,
+  verifyRestaurant
 };

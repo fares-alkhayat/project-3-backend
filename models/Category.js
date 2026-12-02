@@ -4,6 +4,7 @@ const CategorySchema = new mongoose.Schema(
   {
     category: {
       type: String,
+      required: true
     },
     restaurant: {
       type: mongoose.Schema.Types.ObjectId,

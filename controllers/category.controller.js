@@ -4,15 +4,16 @@ const Restaurant = require('../models/Restaurant')
 async function getCategory(req, res) {
     try {
         const oneCategory = await Category.findById(req.params.categoryID)
-        if (oneCategory === false) {
+        if (!oneCategory) {
             return res.status(404).json({ message: "Category not found." })
         }
         const oneRestaurant = await Restaurant.find({ restaurant: req.params.restaurantID })
-        res.status(200).json({ restaurant: oneRestaurant })
+        res.status(200).json(oneRestaurant)
     } catch (err) {
         console.log(err)
     }
 }
+
 
 async function createCategory(req, res) {
     try {

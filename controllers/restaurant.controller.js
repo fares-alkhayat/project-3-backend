@@ -1,7 +1,7 @@
 const Restaurant = require('../models/Restaurant')
 const Review = require('../models/Review')
 const MenuItem = require('../models/MenuItems')
-
+const Category = require('../models/Category')
 async function createRestaurant(req, res) {
     try {
         const { restaurantName, pictureUrl, location, category } = req.body
@@ -58,6 +58,7 @@ async function editResturant(req, res) {
             return res.status(403).json({ message: "Restaurant is not yours" })
         }
         const { restaurantName, pictureUrl, location, category } = req.body
+        if (!restaurantName || !pictureUrl || !location) return res.status(400).json({ message: "Username , location and pictire URL are required.", });
         const regex = /[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/gi
         if (!regex.test(pictureUrl)) return res.status(400).json({ message: "Please enter a valid URL", });
         const editedRestaurant = await Restaurant.findByIdAndUpdate(req.params.restaurantID, {
@@ -91,10 +92,20 @@ async function deleteRestaurant(req, res) {
 
     }
 }
+
+async function getCategories(req, res) {
+    try {
+        const allCategories = await Category.find()
+        res.status(200).json(allCategories)
+    } catch (err) {
+        console.log(err)
+    }
+}
 module.exports = {
     createRestaurant,
     getAllRestaurants,
     getOneRestaurant,
     editResturant,
     deleteRestaurant,
+    getCategories
 }

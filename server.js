@@ -13,6 +13,8 @@ const restaurantRoutes = require('./routes/restaurant.routes.js')
 const menuRoutes = require('./routes/menuItems.routes.js')
 const cartRoutes = require('./routes/cart.routes.js')
 const categoryRoutes = require('./routes/category.routes.js')
+const adminRoutes = require('./routes/admin.routes.js')
+
 
 // Middleware
 app.use(
@@ -30,7 +32,7 @@ app.use('/restaurants', restaurantRoutes)
 app.use('/menus', menuRoutes)
 app.use('/carts', cartRoutes)
 app.use('/category', categoryRoutes)
-
+app.use('/admin', adminRoutes)
 
 
 
