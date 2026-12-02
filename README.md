@@ -210,7 +210,7 @@ http://localhost:3000
 
 Add your ERD image here:
 
-
+![ERD for QuickBite](<Untitled Diagram.drawio.png>)
 
 ## API Base URL
 
@@ -297,15 +297,17 @@ Tests should use a dedicated test database or an in-memory database.
 
 ## Future Enhancements
 
+...
 
 ## Team Members
 
 | Name         | GitHub           | Responsibilities       |
 | ------------ | ---------------- | ---------------------- |
-| Fares Alkhayat | fares-alkhayat | User and review models, routing, front-end/interface development, debugging, README, administrator of the GitHub repository and deployment|
+| Fares Alkhayat | fares-alkhayat | Models, routing, front-end/interface development, README, administrator of the GitHub repository and deployment|
 | Husain Mandeel | husain-ahmed-123 | CSS styling, authentication...                  |
-| Redha Mohammed | redha-moh3     | Category, restaurant and cart models, front-end/interface development and leader of the project (not including GitHub/deployment administration)                   |
+| Redha Mohammed | redha-moh3     | Models, front-end/interface development and leader of the project (not including GitHub/deployment administration)                   |
 
 
 ## Credits
 
+© 2026 Fares Alkhayat, Husain Mandeel and Redha Mohammed. All rights reserved.
