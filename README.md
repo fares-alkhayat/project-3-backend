@@ -6,8 +6,8 @@ This repository contains the Node.js, Express and MongoDB backend for **QuickBit
 
 ## Related Links
 
-- **Backend API:** Deployed Backend URL
-- **Frontend Application:** Deployed Frontend URL
+- **Backend API:** [Deployed Backend URL](https://project-3-backend-jcf0.onrender.com)
+- **Frontend Application:** [Deployed Frontend URL](https://project-3-frontend-ur1x.netlify.app/)
 - **Frontend Repository:** [Frontend Github Repository URL](https://github.com/fares-alkhayat/project-3-frontend)
 
 ## Technologies Used
