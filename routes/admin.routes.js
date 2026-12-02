@@ -11,10 +11,8 @@ router.put('/delete/:userID', verifyToken, isAdmin, adminController.deleteUser)
 
 router.put('/restore/:userID', verifyToken, isAdmin, adminController.approveUser)
 
-/* router.post('/category/:categoryID', verifyToken, isAdmin, adminController.createCategory)
+router.get('/users', verifyToken, isAdmin, adminController.getAllUsers)
 
-router.put('/category/:categoryID', verifyToken, isAdmin, adminController.editCategory)
-
-router.delete('/category/:categoryID', verifyToken, isAdmin, adminController.deleteCategory) */
+router.get('/restaurants', verifyToken, isAdmin, adminController.getAllRestaurants)
 
 module.exports = router;

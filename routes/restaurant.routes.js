@@ -1,7 +1,7 @@
 const router = require("express").Router();
 const verifyToken = require("../middleware/verifyToken");
-const reviewController = require('../controllers/review.controller')
-const restaurantController = require('../controllers/restaurant.controller')
+const reviewController = require("../controllers/review.controller");
+const restaurantController = require("../controllers/restaurant.controller");
 
 const { isAdmin, isRestaurant, isUser } = require("../middleware/userRoles");
 
@@ -10,7 +10,11 @@ router.get('/:restaurantID/review/', reviewController.getAllReviews)
 
 router.get('/:restaurantID/review/:reviewID', reviewController.getOneReview)
 
-router.post('/:restaurantID/review', verifyToken, reviewController.createReview)
+router.post(
+  "/:restaurantID/review",
+  verifyToken,
+  reviewController.createReview,
+);
 
 // restaurant routes
 router.post('/', verifyToken, restaurantController.createRestaurant)
@@ -19,7 +23,7 @@ router.put('/:restaurantID', verifyToken, isRestaurant, restaurantController.edi
 
 router.get('/', restaurantController.getAllRestaurants)
 
-router.get('/category', verifyToken, isRestaurant, restaurantController.getCategories)
+router.get('/category', verifyToken, restaurantController.getCategories)
 
 
 router.get('/:restaurantID', verifyToken, restaurantController.getOneRestaurant)

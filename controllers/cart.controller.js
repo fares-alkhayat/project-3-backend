@@ -41,7 +41,9 @@ async function editCart(req, res) {
 
 async function getCart(req, res) {
     try {
-        const oneCart = await Cart.findOne({ user: req.user._id }).populate("user", "menuItem");
+        const oneCart = await Cart.findOne({ user: req.user._id })
+            .populate("user", "username")
+            .populate("menuItem");
         res.status(200).json(oneCart);
     } catch (err) {
         console.log(err);

@@ -1,7 +1,24 @@
 const User = require('../models/User')
 const Restaurant = require('../models/Restaurant')
-const Category = require('../models/Category')
 
+async function getAllRestaurants(req, res) {
+    try {
+        const allRestaurants = await Restaurant.find().populate("owner")
+        res.status(200).json(allRestaurants)
+    } catch (err) {
+        console.log(err)
+    }
+}
+
+async function getAllUsers(req, res) {
+    try {
+        const allUsers = await User.find()
+        res.status(200).json(allUsers)
+        console.log(allUsers)
+    } catch (err) {
+        console.log(err)
+    }
+}
 
 async function approveRestaurant(req, res) {
     try {
@@ -71,62 +88,12 @@ async function approveUser(req, res) {
     }
 }
 
-/* async function createCategory(req, res) {
-    try {
-        const { category } = req.body
-        if (!category) {
-            return res.status(400).json({ message: "invalid input" })
-        }
-        const newCategory = await Category.create({
-            category,
-        })
-        res.status(201).json(newCategory)
-    }
-    catch (err) {
-        console.log(err)
-    }
-}
-
-async function editCategory(req, res) {
-    try {
-        const { category } = req.body
-        const foundCategory = await Category.findById(req.params.categoryID)
-        if (!foundCategory) {
-            return res.status(404).json({ message: "invalid category" })
-        }
-        if (!category) {
-            return res.status(400).json({ message: "invalid input" })
-        }
-        const editedCategory = await Category.findByIdAndUpdate(req.params.categoryID, {
-            category,
-        }, { returnDocument: "after" })
-        res.status(200).json(editedCategory)
-    }
-    catch (err) {
-        console.log(err)
-    }
-}
-
-async function deleteCategory(req, res) {
-    try {
-        const foundCategory = await Category.findById(req.params.categoryID)
-        if (!foundCategory) {
-            return res.status(404).json({ message: "invalid category" })
-        }
-        await Category.findByIdAndDelete(req.params.categoryID)
-        res.sendStatus(204)
-    }
-    catch (err) {
-        console.log(err)
-    }
-} */
 
 module.exports = {
     deleteUser,
     approveRestaurant,
     dissApproveRestaurant,
     approveUser,
-    /*     createCategory,
-        editCategory,
-        deleteCategory */
+    getAllRestaurants,
+    getAllUsers
 }
