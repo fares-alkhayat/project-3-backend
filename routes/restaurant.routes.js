@@ -17,7 +17,7 @@ router.put('/:restaurantID', verifyToken, isRestaurant, restaurantController.edi
 
 router.get('/', restaurantController.getAllRestaurants)
 
-router.get('/category', verifyToken, isRestaurant, restaurantController.getCategories)
+router.get('/category', verifyToken, restaurantController.getCategories)
 
 
 router.get('/:restaurantID', verifyToken, restaurantController.getOneRestaurant)
