@@ -15,35 +15,17 @@ router.post(
 );
 
 // restaurant routes
-router.post("/", verifyToken, restaurantController.createRestaurant);
+router.post('/', verifyToken, restaurantController.createRestaurant)
 
-router.put(
-  "/:restaurantID",
-  verifyToken,
-  isRestaurant,
-  restaurantController.editResturant,
-);
+router.put('/:restaurantID', verifyToken, isRestaurant, restaurantController.editResturant)
 
-router.get("/", restaurantController.getAllRestaurants);
+router.get('/', restaurantController.getAllRestaurants)
 
-router.get(
-  "/category",
-  verifyToken,
-  isRestaurant,
-  restaurantController.getCategories,
-);
+router.get('/category', verifyToken, restaurantController.getCategories)
 
-router.get(
-  "/:restaurantID",
-  verifyToken,
-  restaurantController.getOneRestaurant,
-);
 
-router.delete(
-  "/:restaurantID",
-  verifyToken,
-  isRestaurant,
-  restaurantController.deleteRestaurant,
-);
+router.get('/:restaurantID', verifyToken, restaurantController.getOneRestaurant)
+
+router.delete('/:restaurantID', verifyToken, isRestaurant, restaurantController.deleteRestaurant)
 
 module.exports = router;

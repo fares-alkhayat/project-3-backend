@@ -42,6 +42,7 @@ async function editCategory(req, res) {
 
 async function deleteCategory(req, res) {
     try {
+        console.log("enter")
         if (req.user.role != 'admin') { return res.status(401).json({ message: "You cannot perform this action." }) }
         const deletedCategory = await Category.findByIdAndDelete(req.params.categoryID)
         console.log(req.user._id)
