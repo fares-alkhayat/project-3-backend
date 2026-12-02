@@ -3,7 +3,7 @@ const Review = require('../models/Review')
 
 async function getAllReviews(req, res) {
     try {
-        const foundReviews = await Review.find({restaurant: req.params.restaurantID}).populate()
+        const foundReviews = await Review.find({restaurant: req.params.restaurantID}).populate('user')
         res.status(200).json(foundReviews)
     }
     catch (err) {
