@@ -8,7 +8,7 @@ async function getCategory(req, res) {
             return res.status(404).json({ message: "Category not found." })
         }
         const oneRestaurant = await Restaurant.find({ restaurant: req.params.restaurantID })
-        res.status(200).json(oneRestaurant)
+        res.status(200).json(oneCategory)
     } catch (err) {
         console.log(err)
     }
